@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Premium Diamond & Rewards Hub</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Reset & Typography */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        body {
+            background-color: #050505; 
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* 🌟 Custom Scrollbar & Selection */
+        ::selection { background: #00e5ff; color: #000; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0a0a0a; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(#0072ff, #00e5ff); border-radius: 4px; }
+
+        /* 🌟 Particles Background Layer */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            background: radial-gradient(circle at center, #0a1929 0%, #000000 100%);
+        }
+
+        header {
+            background: linear-gradient(90deg, #ff0055, #ff9900); 
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.7);
+        }
+
+        /* 🌟 Live Ticker / News Bar */
+        .ticker-wrap {
+            width: 100%;
+            background-color: #111;
+            border-bottom: 1px solid #333;
+            overflow: hidden;
+            padding: 8px 0;
+            position: relative;
+            z-index: 10;
+        }
+        .ticker-move {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 25s linear infinite;
+        }
+        .ticker-item {
+            display: inline-block;
+            padding: 0 40px;
+            font-size: 15px;
+            color: #00e5ff;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        @keyframes ticker {
+            0% { transform: translate3d(100%, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .ad-container {
+            background: rgba(26, 26, 26, 0.5);
+            backdrop-filter: blur(5px);
+            border: 1px dashed #555;
+            text-align: center;
+            padding: 30px;
+            margin: 20px 0;
+            color: #777;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        /* 🌟 Glassmorphism & Card Styles */
+        .glass-card {
+            background: rgba(0, 26, 44, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            transform-style: preserve-3d;
+        }
+
+        .diamond-card {
+            border: 1px solid rgba(0, 229, 255, 0.4);
+            box-shadow: 0 8px 32px rgba(0, 229, 255, 0.1);
+        }
+        .diamond-card h2 {
+            color: #00e5ff;
+            border-bottom: 2px solid rgba(0, 229, 255, 0.3);
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            font-size: 24px;
+            transform: translateZ(30px);
+        }
+
+        /* Inputs */
+        input[type="text"] {
+            width: 100%;
+            padding: 14px;
+            margin: 10px 0 20px 0;
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid #444;
+            color: white;
+            border-radius: 6px;
+            outline: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            transform: translateZ(20px);
+        }
+        input[type="text"]:focus {
+            border-color: #00e5ff;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+        }
+
+        /* 🌟 UPDATED Grid for Top-Up Packs */
+        .pack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+            transform: translateZ(20px);
+        }
+        .pack-item {
+            background: rgba(17, 17, 17, 0.6);
+            border: 2px solid #333;
+            border-radius: 8px;
+            padding: 15px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .pack-item:hover {
+            border-color: #00e5ff;
+            background: rgba(0, 26, 44, 0.8);
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 229, 255, 0.2);
+        }
+        .pack-item.selected {
+            border-color: #00e5ff;
+            background: #002b49;
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+        
+        .pack-title { font-size: 18px; font-weight: 700; margin-bottom: 5px; }
+        .pack-price { font-size: 16px; color: #00e5ff; font-weight: 600; }
+        .pack-desc { font-size: 12px; color: #aaa; margin-top: 4px; }
+        
+        .pack-tag {
+            font-size: 11px;
+            background: linear-gradient(90deg, #ff0055, #ff9900);
+            padding: 3px 6px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(255,0,85,0.4);
+        }
+        .pack-tag.vip {
+            background: linear-gradient(90deg, #b000ff, #ff00b3);
+        }
+
+        /* Buttons */
+        .action-btn {
+            width: 100%;
+            padding: 15px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.3s ease;
+            border: none;
+            transform: translateZ(30px);
+        }
+        .diamond-btn {
+            background: linear-gradient(90deg, #0072ff, #00e5ff);
+            box-shadow: 0 4px 15px rgba(0, 229, 255, 0.3);
+            border: 1px solid #00e5ff;
+            color: white;
+        }
+        .diamond-btn:hover:not(:disabled) { box-shadow: 0 6px 25px rgba(0, 229, 255, 0.6); }
+        .diamond-btn:disabled { opacity: 0.7; cursor: not-allowed; }
+
+        /* Premium Card Styles */
+        .premium-card {
+            border: 1px solid rgba(255, 204, 0, 0.4);
+            box-shadow: 0 8px 32px rgba(255, 153, 0, 0.1);
+        }
+        .premium-card h2 {
+            color: #ffcc00;
+            border-bottom: 2px solid rgba(255, 204, 0, 0.3);
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            font-size: 24px;
+            transform: translateZ(30px);
+        }
+        .premium-btn {
+            background: linear-gradient(90deg, #ff0055, #ffcc00);
+            box-shadow: 0 4px 15px rgba(255, 0, 85, 0.4);
+            border: 1px solid #ffcc00;
+            color: white;
+        }
+        .premium-btn:hover:not(:disabled) { box-shadow: 0 6px 25px rgba(255, 204, 0, 0.6); }
+
+        .result-box {
+            display: none;
+            margin-top: 20px;
+            padding: 15px 20px;
+            background: rgba(0,0,0,0.8);
+            border: 1px solid #ffcc00;
+            border-radius: 8px;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            justify-content: space-between;
+            align-items: center;
+            color: #fff;
+            text-shadow: 0 0 10px #ffcc00;
+            transform: translateZ(20px);
+        }
+        .copy-btn {
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 700;
+            background: transparent;
+            border: 1px solid #ffcc00;
+            color: #ffcc00;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Rajdhani', sans-serif;
+        }
+        .copy-btn:hover { background: #ffcc00; color: #000; }
+
+        /* 🌟 Custom Toast Notification */
+        #toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: rgba(10, 10, 10, 0.9);
+            border-left: 4px solid;
+            backdrop-filter: blur(5px);
+            color: #fff;
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            font-size: 16px;
+            font-weight: 600;
+            animation: slideIn 0.3s ease-out forwards;
+            min-width: 250px;
+        }
+        .toast.error { border-color: #ff0055; }
+        .toast.success { border-color: #00e5ff; }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; }
+            to { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles-js"></div>
+
+    <div id="toast-container"></div>
+
+    <header>
+        <h1>FF Elite Rewards</h1>
+    </header>
+
+    <div class="ticker-wrap">
+        <div class="ticker-move">
+            <div class="ticker-item">🔥 Rakesh just bought 1060 Diamonds!</div>
+            <div class="ticker-item">✨ MK_SQUAD_01 member redeemed Elite Code!</div>
+            <div class="ticker-item">⚡ Server Ping: 12ms</div>
+            <div class="ticker-item">🏆 MK TOURNAMENT registrations opening soon!</div>
+            <div class="ticker-item">💎 UID: 789*** verified for Weekly Membership!</div>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <div class="ad-container">
+            [Adsterra 728x90 Banner Ad Placeholder]
+        </div>
+
+        <div class="glass-card diamond-card" data-tilt data-tilt-max="2" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+            <h2>💎 Elite Top-Up Center</h2>
+            <label for="uid" style="color: #ccc; font-size: 15px; font-weight: 600; display:block;">Player UID:</label>
+            <input type="text" id="uid" placeholder="Enter your Free Fire UID (e.g., 123456789)">
+            
+            <label style="color: #ccc; font-size: 15px; font-weight: 600; display: block; margin-bottom: 15px;">Select Top-Up Pack or Membership:</label>
+            
+            <div class="pack-grid" id="packGrid">
+                
+                <div class="pack-item" onclick="selectPack(this, '100 Diamonds')">
+                    <div class="pack-title">💎 100</div>
+                    <div class="pack-price">₹80</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, '310 Diamonds')">
+                    <div class="pack-tag">+ 31 Bonus</div>
+                    <div class="pack-title">💎 310</div>
+                    <div class="pack-price">₹240</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, '520 Diamonds')">
+                    <div class="pack-tag">+ 52 Bonus</div>
+                    <div class="pack-title">💎 520</div>
+                    <div class="pack-price">₹400</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, '1060 Diamonds')">
+                    <div class="pack-tag">+ 106 Bonus</div>
+                    <div class="pack-title">💎 1060</div>
+                    <div class="pack-price">₹800</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, '2180 Diamonds')">
+                    <div class="pack-tag">+ 218 Bonus</div>
+                    <div class="pack-title">💎 2180</div>
+                    <div class="pack-price">₹1600</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, '5600 Diamonds')">
+                    <div class="pack-tag">+ 560 Bonus</div>
+                    <div class="pack-title">💎 5600</div>
+                    <div class="pack-price">₹4000</div>
+                </div>
+
+                <div class="pack-item" onclick="selectPack(this, 'Weekly Membership')">
+                    <div class="pack-tag vip">👑 Weekly VIP</div>
+                    <div class="pack-title">450 💎 Total</div>
+                    <div class="pack-price">₹159</div>
+                    <div class="pack-desc">Claim daily</div>
+                </div>
+                
+                <div class="pack-item" onclick="selectPack(this, 'Monthly Membership')">
+                    <div class="pack-tag vip">👑 Monthly Elite</div>
+                    <div class="pack-title">2600 💎 Total</div>
+                    <div class="pack-price">₹799</div>
+                    <div class="pack-desc">Claim daily</div>
+                </div>
+
+            </div>
+            
+            <button id="topupBtn" onclick="processTopUp()" class="action-btn diamond-btn">Proceed to Secure Payment</button>
+        </div>
+
+        <div class="ad-container">
+            [Adsterra 300x250 or Native Ad Placeholder]
+        </div>
+
+        <div class="glass-card premium-card" data-tilt data-tilt-max="2" data-tilt-speed="400" data-tilt-glare="true" data-tilt-max-glare="0.1">
+            <h2>✨ Exclusive 16-Digit Redeem Codes ✨</h2>
+            <p style="margin-bottom: 20px; color: #ccc; font-size: 16px; transform: translateZ(20px);">
+                Unlock rare Gun Skins, Emotes, and up to 10,000 Diamonds. Server connects to generate a fresh 16-character alphanumeric code.
+            </p>
+            <button onclick="generateCode()" id="genBtn" class="action-btn premium-btn">Generate Elite Code Now</button>
+            
+            <div id="codeResult" class="result-box">
+                <span id="finalCode"></span>
+                <button class="copy-btn" id="copyBtn" onclick="copyCode()">Copy</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.0/vanilla-tilt.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+
+    <script>
+        // --- 🌟 INITIALIZE PARTICLES.JS ---
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 60, "density": { "enable": true, "value_area": 800 } },
+                "color": { "value": "#00e5ff" },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.5, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": {
+                    "enable": true,
+                    "distance": 150,
+                    "color": "#00e5ff",
+                    "opacity": 0.2,
+                    "width": 1
+                },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "canvas",
+                "events": {
+                    "onhover": { "enable": true, "mode": "grab" },
+                    "onclick": { "enable": true, "mode": "push" }
+                },
+                "modes": { "grab": { "distance": 140, "line_linked": { "opacity": 0.8 } } }
+            },
+            "retina_detect": true
+        });
+
+        // --- 🌟 CUSTOM TOAST NOTIFICATION SYSTEM ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.innerHTML = type === 'success' ? `✅ ${message}` : `⚠️ ${message}`;
+            
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease-out forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- TOP UP LOGIC WITH FAKE VERIFICATION ---
+        let selectedTopUpPack = "";
+
+        function selectPack(element, packName) {
+            const items = document.querySelectorAll('.pack-item');
+            items.forEach(item => item.classList.remove('selected'));
+            element.classList.add('selected');
+            selectedTopUpPack = packName;
+        }
+
+        function processTopUp() {
+            const uid = document.getElementById('uid').value;
+            const btn = document.getElementById('topupBtn');
+            
+            if(uid.trim() === "") {
+                showToast("Please enter a valid Player UID!", "error");
+                return;
+            }
+            if(selectedTopUpPack === "") {
+                showToast("Please select a Top-Up Pack or Membership!", "error");
+                return;
+            }
+            
+            btn.disabled = true;
+            btn.innerText = "🔄 Verifying UID Details...";
+            
+            setTimeout(() => {
+                showToast("Player Found! Connecting to gateway...", "success");
+                btn.innerText = "✅ Redirecting...";
+                
+                setTimeout(() => {
+                    btn.disabled = false;
+                    btn.innerText = "Proceed to Secure Payment";
+                    console.log(`Redirecting to payment for UID: ${uid} | Pack: ${selectedTopUpPack}`);
+                    // window.location.href = "YOUR_PAYMENT_LINK"; 
+                }, 1500);
+
+            }, 1500);
+        }
+
+        // --- REDEEM CODE LOGIC ---
+        function generateCode() {
+            const btn = document.getElementById('genBtn');
+            const resultBox = document.getElementById('codeResult');
+            const finalCodeSpan = document.getElementById('finalCode');
+            
+            btn.innerText = "⏳ Syncing with FF Database...";
+            btn.disabled = true;
+            resultBox.style.display = "none";
+
+            setTimeout(() => {
+                btn.innerText = "🔐 Generating 16-Digit Code...";
+                
+                setTimeout(() => {
+                    const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+                    let code = '';
+                    for (let i = 0; i < 16; i++) {
+                        code += characters.charAt(Math.floor(Math.random() * characters.length));
+                    }
+                    
+                    finalCodeSpan.innerText = code.match(/.{1,4}/g).join('-');
+                    resultBox.style.display = "flex";
+                    
+                    btn.innerText = "Generate Another Code";
+                    btn.disabled = false;
+                    showToast("Elite Code Generated Successfully!", "success");
+                }, 1200); 
+            }, 1000); 
+        }
+
+        function copyCode() {
+            const codeText = document.getElementById('finalCode').innerText.replace(/-/g, ''); 
+            
+            navigator.clipboard.writeText(codeText).then(() => {
+                const copyBtn = document.getElementById('copyBtn');
+                copyBtn.innerText = "Copied! ✔";
+                copyBtn.style.background = "#ffcc00";
+                copyBtn.style.color = "#000";
+                showToast("Code copied to clipboard!", "success");
+                
+                setTimeout(() => {
+                    copyBtn.innerText = "Copy";
+                    copyBtn.style.background = "transparent";
+                    copyBtn.style.color = "#ffcc00";
+                }, 2000);
+            }).catch(err => {
+                showToast("Failed to copy code. Try manually.", "error");
+            });
+        }
+    </script>
+</body>
+</html>
+
+```
